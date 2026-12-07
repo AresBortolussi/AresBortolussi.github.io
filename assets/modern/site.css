@@ -16,11 +16,10 @@
   --muted: #c9c1d9;
   --cyan: #a4f5ee;
   --violet: #dcc8ff;
-  --pink: #f0abc9;
-  --paper: #eeebf7;
-  --paper-ink: #261b37;
-  --paper-muted: #534663;
-  --paper-line: #b7acc7;
+  --paper: #f2f1f5;
+  --paper-ink: #252133;
+  --paper-muted: #524d63;
+  --paper-line: #bbb5c7;
   --display: Barlow, "Arial Narrow", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-family: system-ui, sans-serif;
@@ -116,11 +115,10 @@ h1 { font-size: clamp(4.6rem, 7.3vw, 7.6rem); line-height: .81; }
 .experience h3 { margin-top: 1.3rem; font-size: clamp(1.4rem, 3vw, 2rem); }
 .experience p { color: var(--muted); margin-top: .5rem; }
 .experience a { display: inline-block; margin-top: .75rem; color: var(--cyan); font-weight: 700; }
-.footer { background: #2b2041; }
+.footer { background: #211b32; }
 .footer-inner { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.25rem 2rem; padding-block: 2.5rem; }
 .email { display: inline-block; margin-top: .6rem; color: var(--cyan); font-size: clamp(1rem, 2.6vw, 1.55rem); overflow-wrap: anywhere; }
 .footer-links { display: flex; gap: .65rem 1.4rem; flex-wrap: wrap; }
-.footer p { color: var(--muted); font-size: .82rem; }
 
 @media (max-width: 62rem) {
   .wrap { width: calc(100% - 3.5rem); }
