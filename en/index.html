@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tech lead at GSNET Italia. Architecture, networking and security, plus personal projects in Z80 assembly, C and VHDL.">
+  <meta name="theme-color" content="#151320">
+  <meta property="og:title" content="Ares Bortolussi · Systems, networks &amp; security">
+  <meta property="og:description" content="Tech lead at GSNET Italia. Architecture, networking and security, plus personal projects in Z80 assembly, C and VHDL.">
+  <meta property="og:url" content="https://aresbortolussi.github.io/en/">
+  <link rel="canonical" href="https://aresbortolussi.github.io/en/">
+  <link rel="alternate" hreflang="it" href="https://aresbortolussi.github.io/">
+  <link rel="alternate" hreflang="en" href="https://aresbortolussi.github.io/en/">
+  <link rel="icon" href="../assets/modern/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/modern/barlow.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/modern/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ares Bortolussi", "url": "https://aresbortolussi.github.io/", "jobTitle": "Analyst & Architect", "worksFor": {"@type": "Organization", "name": "GSNET Italia"}, "sameAs": ["https://github.com/AresBortolussi", "https://www.linkedin.com/in/ares-bortolussi/"]}</script>
+  <script src="../assets/modern/site.js" defer></script>
+  <title>Ares Bortolussi · Systems, networks &amp; security</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="../" aria-label="Ares Bortolussi">AB<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#progetti">Projects</a>
+      <a href="#esperienza">Experience</a>
+      <a href="#contatti">Contact</a>
+    </nav>
+    <a class="language" href="../" lang="it" hreflang="it" aria-label="Passa all’italiano">IT</a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name">Ares <br>Bortolussi<span>.</span></h1>
+        <p class="role">Systems, networks & security</p>
+        <p>Tech lead at GSNET Italia. I design architectures, lead technical work and contribute to the red team. In personal projects I work close to the hardware, from firmware to system verification.</p>
+        <a class="button" href="#progetti">Explore projects <span aria-hidden="true">↓</span></a>
+      </div>
+      <section class="bench" aria-labelledby="bench-title">
+        <header class="bench-top">
+          <div><h2 id="bench-title">Z80 MiniOS</h2><p>Recorded emulator sessions</p></div>
+          <a href="https://github.com/ares-bortolussi-87/z80-minios" class="bench-link">Source code <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="board" aria-hidden="true">
+          <span class="bus"></span>
+          <div class="chip"><b>Z80</b><span>CPU</span></div>
+          <div class="units"><span data-unit="reset">ROM</span><span data-unit="ram">SRAM</span><span data-unit="cf">CF</span></div>
+        </div>
+        <div class="terminal" data-trace aria-labelledby="bench-title">
+          <div class="trace-tabs" hidden aria-label="Select a session"></div>
+
+        <section class="trace" id="trace-reset">
+          <h3>RESET</h3>
+          <pre tabindex="0">Z80 ROM / RAM OK
+B disk | E echo | L load | G go | M modem | ? help
+&gt; </pre>
+          <p>The ROM monitor checks 32 KiB of SRAM and opens the serial console.</p>
+        </section>
+        <section class="trace" id="trace-ram">
+          <h3>RAM</h3>
+          <pre tabindex="0">HELLO FROM RAM
+B disk | E echo | L load | G go | M modem | ? help
+&gt; </pre>
+          <p>The monitor receives a binary over serial, verifies its CRC and runs it from RAM.</p>
+        </section>
+        <section class="trace" id="trace-cf">
+          <h3>CF</h3>
+          <pre tabindex="0">Z80 ROM / RAM OK
+Z80 MiniOS / CF
+V version | R ROM | ? help
+os&gt; </pre>
+          <p>The ROM loads the first kernel from CompactFlash in 8-bit ATA PIO mode.</p>
+        </section>
+        </div>
+      </section>
+    </section>
+
+    <section class="work" id="progetti" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="section-head"><h2 id="projects-title">Projects</h2><p>Code, engineering decisions and verifiable results.</p></header>
+        <article class="featured">
+          <div>
+            <p class="stack">Z80 ASSEMBLY / ROM / ATA PIO</p>
+            <h3>Z80 MiniOS</h3>
+            <p class="question">From reset to the first kernel.</p>
+            <p>An EEPROM bootloader for a 5 V Z80 computer. The ROM tests memory, loads programs over the serial console and boots a kernel from CompactFlash.</p>
+            <p class="state">Functional emulator tests · Physical validation pending</p>
+            <div class="project-links"><a href="https://github.com/ares-bortolussi-87/z80-minios">Source code</a><a href="https://github.com/ares-bortolussi-87/z80-minios/blob/main/HARDWARE.md">Hardware design</a><a href="https://github.com/ares-bortolussi-87/z80-microsuite">Z80 Micro Suite</a></div>
+          </div>
+          <a class="schematic" href="https://github.com/ares-bortolussi-87/z80-minios/blob/main/docs/Schema-elettrico-Z80-RevA.png">
+            <img src="../assets/modern/z80-board.jpg" width="1200" height="797" loading="lazy" decoding="async" alt="Z80 Rev A board schematic">
+            <span>Open the full schematic ↗</span>
+          </a>
+        </article>
+
+      <article class="project">
+        <p class="stack">C17 / VHDL / FPGA</p>
+        <div><h3>Entropy Bridge</h3><p class="question">How do you verify a numerical contract between C and hardware?</p><p>A C reference FIR filter and a VHDL testbench compare results and check stalls, reset and saturation. Hardware entropy research is experimental.</p></div>
+        <div class="project-links"><a href="https://github.com/AresBortolussi/entropy-bridge">Source code</a><a href="../assets/examples/fir-check.txt">GHDL verification</a></div>
+      </article>
+      <article class="project">
+        <p class="stack">PYTHON / SQL / CLI</p>
+        <div><h3>SQL Toolkit</h3><p class="question">How do you make a schema reviewable before executing it?</p><p>The CLI produces a model, a dependency plan and SQL for review. The example includes a SQLite verification run.</p></div>
+        <div class="project-links"><a href="https://github.com/AresBortolussi/sql-toolkit-public">Source code</a><a href="../assets/examples/sqlite-verification.json">SQLite verification</a></div>
+      </article>
+      <article class="project">
+        <p class="stack">C17 / PYTHON / CLI</p>
+        <div><h3>Visit Ledger</h3><p class="question">How do you keep an engine stable when the input format changes?</p><p>A local CLI uses a C17 engine for filters and statistics. The public example uses synthetic data.</p></div>
+        <div class="project-links"><a href="https://github.com/AresBortolussi/visit-ledger-public">Source code</a><a href="../assets/examples/visits-stats.json">Example output</a></div>
+      </article>
+        <article class="project">
+          <p class="stack">PYTHON / SHA-256</p>
+          <div><h3>Local Context Core</h3><p>Search across local notes with traceable excerpts, filenames and line numbers. CLI available in the personal lab.</p></div>
+          <p class="state">Research project</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience wrap" id="esperienza" aria-labelledby="experience-title">
+      <div class="portrait"><img src="../assets/profile/ares-bortolussi.jpg" width="355" height="550" alt="Ares Bortolussi" loading="lazy" decoding="async"></div>
+      <div>
+        <h2 id="experience-title">Experience</h2>
+        <h3>Analyst &amp; Architect · GSNET Italia</h3>
+        <p>I guide architectural decisions and technical delivery, from defining constraints to integration. I also contribute to cybersecurity work on the red team.</p>
+        <h3>Electronics, computing and teaching</h3>
+        <p>My background is in electronics and physics studies. I have taught programming, Linux and parallel computing. In 2026 I taught a Python module in Fondazione Milano’s AI-Empowered Linguist executive course.</p>
+        <a href="https://www.linkedin.com/in/ares-bortolussi/">LinkedIn ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contatti">
+    <div class="wrap footer-inner">
+      <div><h2>Contact</h2><a class="email" href="mailto:ares.bortolussi@gmail.com">ares.bortolussi@gmail.com</a></div>
+      <div class="footer-links"><a href="https://github.com/AresBortolussi">GitHub ↗</a><a href="https://www.linkedin.com/in/ares-bortolussi/">LinkedIn ↗</a></div>
+      <p>Rome, Italy · Static website with no tracking.</p>
+    </div>
+  </footer>
+</body>
+</html>

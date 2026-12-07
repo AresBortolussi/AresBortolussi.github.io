@@ -1,11 +1,6 @@
-# assets/modern
+# Presentazione del portfolio
 
-Asset della revisione precedente conservati per compatibilità. La home corrente usa v3/.
-
-## File presenti
-
-- [favicon.svg](favicon.svg)
-- [site.css](site.css)
-- [site.js](site.js)
-
-Per comandi, prerequisiti e limiti vedere il [README principale](../../README.md).
+- `site.css` e `site.js` sono condivisi dalle due home.
+- `case.css` serve i casi tecnici e le note.
+- `z80-board.jpg` è un’anteprima ridimensionata dello schema elettrico di Z80 MiniOS.
+- Barlow Semi Condensed è distribuito con la licenza in `OFL.txt`.

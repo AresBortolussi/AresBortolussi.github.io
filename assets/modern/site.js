@@ -1,46 +1,53 @@
-"use strict";
-const root = document.documentElement;
-const theme = document.querySelector("#theme");
-function setTheme(value) {
-  root.dataset.theme = value;
-  theme.setAttribute(
-    "aria-label",
-    value === "dark" ? "Attiva tema chiaro" : "Attiva tema scuro",
-  );
-  document.querySelector('meta[name="theme-color"]').content =
-    value === "dark" ? "#111716" : "#f4f3ec";
-}
-let saved;
-try {
-  saved = localStorage.getItem("ab-theme");
-} catch {
-  /* Storage is optional. */
-}
-setTheme(saved === "light" ? "light" : "dark");
-theme.hidden = false;
-theme.addEventListener("click", () => {
-  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-  try {
-    localStorage.setItem("ab-theme", root.dataset.theme);
-  } catch {
-    /* Private browsing. */
+const terminal = document.querySelector('[data-trace]');
+
+if (terminal) {
+  const tabs = terminal.querySelector('.trace-tabs');
+  const panels = Array.from(terminal.querySelectorAll('.trace'));
+  const units = terminal.closest('.bench').querySelectorAll('[data-unit]');
+
+  tabs.setAttribute('role', 'tablist');
+  const buttons = panels.map((panel) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = `${panel.id}-tab`;
+    button.textContent = panel.querySelector('h3').textContent;
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', button.id);
+    tabs.append(button);
+    return button;
+  });
+
+  function select(index, focus = false) {
+    buttons.forEach((button, position) => {
+      const active = position === index;
+      button.setAttribute('aria-selected', String(active));
+      button.tabIndex = active ? 0 : -1;
+      panels[position].hidden = !active;
+      panels[position].toggleAttribute('data-active', active);
+      units[position].classList.toggle('active', active);
+    });
+    if (focus) buttons[index].focus();
   }
-});
-const filters = document.querySelector(".filters");
-filters.hidden = false;
-filters.addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-filter]");
-  if (!button) return;
-  for (const item of filters.querySelectorAll("button"))
-    item.setAttribute("aria-pressed", String(item === button));
-  let count = 0;
-  for (const project of document.querySelectorAll("[data-category]")) {
-    project.hidden =
-      button.dataset.filter !== "all" &&
-      !project.dataset.category.split(" ").includes(button.dataset.filter);
-    if (!project.hidden) count++;
-  }
-  document.querySelector("#filter-status").textContent =
-    `${count} progetti visualizzati`;
-});
-document.querySelector("#year").textContent = String(new Date().getFullYear());
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => select(index));
+    button.addEventListener('keydown', (event) => {
+      const destinations = {
+        ArrowLeft: (index + buttons.length - 1) % buttons.length,
+        ArrowRight: (index + 1) % buttons.length,
+        Home: 0,
+        End: buttons.length - 1,
+      };
+
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      select(destinations[event.key], true);
+    });
+  });
+
+  const directPanel = panels.findIndex((panel) => `#${panel.id}` === location.hash);
+  select(directPanel < 0 ? 0 : directPanel);
+  tabs.hidden = false;
+}
