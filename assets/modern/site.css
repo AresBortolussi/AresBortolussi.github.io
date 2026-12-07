@@ -160,3 +160,19 @@ h1 { font-size: clamp(4.6rem, 7.3vw, 7.6rem); line-height: .81; }
   .board { padding-block: .9rem; }
   .chip { min-height: 4.65rem; }
 }
+
+.masthead nav a, .masthead .language, .masthead .contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.project-links a, .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+}
+
+@media (max-width: 34rem) {
+  .project-links a, .footer-links a { min-height: 2.75rem; }
+}
