@@ -41,7 +41,7 @@
       <section class="bench" aria-labelledby="bench-title">
         <header class="bench-top">
           <div><h2 id="bench-title">Z80 MiniOS</h2><p>Sessioni registrate in emulazione</p></div>
-          <a href="https://github.com/ares-bortolussi-87/z80-minios" class="bench-link">Codice sorgente <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/AresBortolussi/z80-minios" class="bench-link">Codice sorgente <span aria-hidden="true">↗</span></a>
         </header>
         <div class="board" aria-hidden="true">
           <span class="bus"></span>
@@ -68,10 +68,13 @@ B disk | E echo | L load | G go | M modem | ? help
         <section class="trace" id="trace-cf">
           <h3>CF</h3>
           <pre tabindex="0">Z80 ROM / RAM OK
-Z80 MiniOS / CF
-V version | R ROM | ? help
+Z80 MiniOS 1.0 / CF
+os&gt; DIR
+ED.COM           1087
+INFO.COM          149
+2 files, 4074 KiB in the largest free area
 os&gt; </pre>
-          <p>La ROM carica il primo kernel da CompactFlash in modalità ATA PIO a 8 bit.</p>
+          <p>La ROM carica MiniOS dalla CompactFlash. La shell elenca i file del volume.</p>
         </section>
         </div>
       </section>
@@ -82,14 +85,14 @@ os&gt; </pre>
         <header class="section-head"><h2 id="projects-title">Progetti</h2><p>Codice, decisioni tecniche e risultati verificabili.</p></header>
         <article class="featured">
           <div>
-            <p class="stack">Z80 ASSEMBLY / ROM / ATA PIO</p>
+            <p class="stack">Z80 ASSEMBLY / ROM / FILESYSTEM</p>
             <h3>Z80 MiniOS</h3>
-            <p class="question">Dal reset al primo kernel.</p>
-            <p>Un bootloader in EEPROM per un computer Z80 a 5 V. La ROM testa la memoria, carica programmi dalla console seriale e avvia un kernel da CompactFlash.</p>
-            <p class="state">Test funzionali in emulazione · Collaudo fisico da completare</p>
-            <div class="project-links"><a href="https://github.com/ares-bortolussi-87/z80-minios">Codice sorgente</a><a href="https://github.com/ares-bortolussi-87/z80-minios/blob/main/HARDWARE.md">Progetto hardware</a><a href="https://github.com/ares-bortolussi-87/z80-microsuite">Z80 Micro Suite</a></div>
+            <p class="question">Dal reset a un sistema operativo che salva i file.</p>
+            <p>ROM di avvio e sistema operativo in assembly per un computer Z80 a 5 V: shell, editor e un filesystem che conserva la versione vecchia o quella nuova di un file se manca la corrente durante il salvataggio.</p>
+            <p class="state">Provato in emulazione, anche con interruzioni di corrente simulate · Collaudo fisico da completare</p>
+            <div class="project-links"><a href="https://github.com/AresBortolussi/z80-minios">Codice sorgente</a><a href="https://github.com/AresBortolussi/z80-minios/blob/main/HARDWARE.md">Progetto hardware</a><a href="https://github.com/AresBortolussi/z80-microsuite">Z80 Micro Suite</a></div>
           </div>
-          <a class="schematic" href="https://github.com/ares-bortolussi-87/z80-minios/blob/main/docs/Schema-elettrico-Z80-RevA.png">
+          <a class="schematic" href="https://github.com/AresBortolussi/z80-minios/blob/main/docs/Schema-elettrico-Z80-RevA.png">
             <img src="./assets/modern/z80-board.jpg" width="1200" height="797" loading="lazy" decoding="async" alt="Schema elettrico della scheda Z80 Rev A">
             <span>Apri lo schema elettrico ↗</span>
           </a>
