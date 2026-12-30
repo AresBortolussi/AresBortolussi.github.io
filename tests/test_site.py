@@ -67,7 +67,7 @@ class Site(unittest.TestCase):
                 self.assertIn('name="description"', source)
                 self.assertIn('application/ld+json', source)
                 self.assertIn('HELLO FROM RAM', source)
-                self.assertIn('Z80 MiniOS 1.0 / CF', source)
+                self.assertIn('Z80 MiniOS 1.1 / CF', source)
                 self.assertNotIn('src="https://', source)
                 self.assertNotIn('href="https://fonts.', source)
         self.assertNotIn('@import', (ROOT / 'assets/modern/site.css').read_text())

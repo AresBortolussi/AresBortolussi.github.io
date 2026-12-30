@@ -1,7 +1,7 @@
 {
   "tools": {
-    "ghdl": "GHDL 6.0.0 (6.0.0.r0.ge589c698c) [Dunoon edition]",
-    "cc": "Apple clang version 21.0.0 (clang-2100.3.34.2)"
+    "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
   },
   "data": "All inputs are invented demonstration fixtures, not personal or customer data.",
   "commands": [
@@ -20,9 +20,9 @@
     "ghdl -r --std=08 tb_stream_fir4 --assert-level=error"
   ],
   "source_commits": {
-    "sql-toolkit": "f31818482c6c399c3f8088000a7f22a8ef25bc99",
-    "visit-ledger": "6fadb04080ebc0f5a467aaccdbe0e6a8d46fb0af",
-    "entropy-bridge": "800f2ab272db8866a0aad9156abf745b53dc7ce9"
+    "sql-toolkit": "3a1d3a1c685fca0eb84bc137c1f8150d885b1cba",
+    "visit-ledger": "a7d0b3395c64c650dba9b62175ebfe91c5e69fea",
+    "entropy-bridge": "4d851201b09ba670bcbb534a7c30aa477516e4cf"
   },
   "sha256": {
     "README.md": "f19bab97e37aa35bef4aeb925f9fc9908ce7611848433d6cacb6df517414495a",
@@ -33,11 +33,11 @@
     "plan.json": "4237ff9b0dfc54346d3b3c92d3f4ccdfe803c4d1950b5ec4855990fa3ce0297c",
     "schema.dot": "a23690a91c0b8a45ca0428c40fd3ee34b3d25594b01f965e30b5e4bb87b3964f",
     "schema.json": "c94189c85e7921f35c986d5dad3d628a0f9e9e9a8a3dee41bd3f3cddb3e2761b",
-    "schema.md": "ac3375754e5c43cd4b8488ebc8951337273035580a681aa48a0df9d3cc8fe5f9",
-    "sqlite-verification.json": "ad0fa00ef0b829f17e5dd71a3e1c93cb2e6622ae3f4e488027d5e524543441a4",
+    "schema.md": "ebb072a84b89d9b9a7e8f2eda7f22007605b5c205b4ac518b38b8bb88f292753",
+    "sqlite-verification.json": "30d258a5fed55188772ba12080d48469c45d35d27a51d412cc89229a26707826",
     "validation.json": "2cb47df984fc77b831589db15a4b7686c5641ace62e4a1ea3d54249a03d2a435",
-    "visits-stats.json": "bf769b8aa1a3953da2d943562a0c93a4aada917a78150b1caa64cc0588390ad7",
-    "visits-stats.txt": "8e3a0942c7d040a6a05df64cb4eea1e4eceaf0a0e338ed78693909cb66f7eeaa",
+    "visits-stats.json": "884a11e6f891f790231d89a9c12a13c2d677a196f300ba716e27d01d888161a6",
+    "visits-stats.txt": "6b53c9deb65f9fc1e7cebbc63d0c78a7c2b3f34d4f71aba465ec2d4a3e7f2421",
     "visits-timeline.json": "6651046ddc2b70ce04712fcfce8d9ba005ef1264825fccf1b78733414412a251",
     "visits-validation.json": "177fa4f94f4174897b46b02b1d225ee4e8c017891b68076924d31606b3be7797",
     "visits.csv": "999646632478e49f5cadfdfc92bb98b3aa8cc2bded69b87d41400b038d24379e"

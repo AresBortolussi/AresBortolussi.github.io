@@ -70,15 +70,11 @@ Forno Aurora,2026-10-03,13:00,Demo,13.50,4.5
 Orto Blu,2026-10-10,13:00,Demo,24.00,4.5
 Bistrot Quarzo,2026-10-17,20:00,Demo,34.00,5.0
 ''')
-        # Compile in a temporary directory; preserve existing source trees/builds.
-        binary=tmp/'ape'
+        # Build a copy; preserve existing source trees and builds.
         local=tmp/'visit-source'
-        shutil.copytree(visit/'src',local/'src')
-        shutil.copytree(visit/'third_party/yyjson',local/'third_party/yyjson')
-        (local/'build').mkdir()
-        (local/'build/version.h').write_text('#define APE_VERSION '+json.dumps((visit/'VERSION').read_text().strip())+'\n')
-        sources=['main.c','ingest.c','data.c','visitio.c','visitio_normalize.c','visitio_json.c']
-        run(['cc','-O2','-std=c17',*[local/'src'/s for s in sources],local/'third_party/yyjson/yyjson.c','-lm','-o',binary])
+        shutil.copytree(visit,local,ignore=shutil.ignore_patterns('.git','.venv','build','dist'))
+        run(['make','-C',local])
+        binary=local/'build/ape'
         shutil.copyfile(data,OUT/'visits.csv')
         for command,name in [('validate','visits-validation.json'),('stats','visits-stats.json'),('timeline','visits-timeline.json')]:
             output=run([binary,command,'--input',data,'--reader','c','--format','json'])

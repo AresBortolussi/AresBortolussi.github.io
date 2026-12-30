@@ -26,7 +26,9 @@ if (terminal) {
       button.tabIndex = active ? 0 : -1;
       panels[position].hidden = !active;
       panels[position].toggleAttribute('data-active', active);
-      units[position].classList.toggle('active', active);
+    });
+    units.forEach((unit) => {
+      unit.classList.toggle('active', unit.dataset.unit === panels[index].dataset.lights);
     });
     if (focus) buttons[index].focus();
   }
