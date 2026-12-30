@@ -70,6 +70,9 @@ class Site(unittest.TestCase):
                 self.assertIn('Z80 MiniOS 1.1 / CF', source)
                 self.assertNotIn('src="https://', source)
                 self.assertNotIn('href="https://fonts.', source)
+                self.assertEqual(source.count('<article class="project"'), source.count('<figure class="proof'))
+                preview = source.split('property="og:image" content="https://aresbortolussi.github.io/')[1].split('"')[0]
+                self.assertTrue((ROOT / preview).is_file())
         self.assertNotIn('@import', (ROOT / 'assets/modern/site.css').read_text())
 
 

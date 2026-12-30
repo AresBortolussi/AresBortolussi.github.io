@@ -8,6 +8,11 @@
   <meta property="og:title" content="Ares Bortolussi · Systems, networks &amp; security">
   <meta property="og:description" content="Ares Bortolussi, Solution Architect &amp; Technical Lead at GSNET Italia. Project analysis, architecture, hardware integration and red team work.">
   <meta property="og:url" content="https://aresbortolussi.github.io/en/">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="https://aresbortolussi.github.io/assets/modern/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://aresbortolussi.github.io/en/">
   <link rel="alternate" hreflang="it" href="https://aresbortolussi.github.io/">
   <link rel="alternate" hreflang="en" href="https://aresbortolussi.github.io/en/">
@@ -36,7 +41,11 @@
         <h1 id="name">Ares <br>Bortolussi<span>.</span></h1>
         <p class="role">Systems, networks, security & AI</p>
         <p>At GSNET Italia I analyse projects, design their architectures and lead development teams as Solution Architect and Technical Lead. I also work directly with hardware and am part of the red team. My areas include AI, Machine Learning and Deep Learning.</p>
-        <a class="button" href="#progetti">Explore projects <span aria-hidden="true">↓</span></a>
+        <div class="hero-links">
+          <a class="button" href="#progetti">Explore projects <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/AresBortolussi">GitHub</a>
+          <a href="https://www.linkedin.com/in/ares-bortolussi/">LinkedIn</a>
+        </div>
       </div>
       <section class="bench" aria-labelledby="bench-title">
         <header class="bench-top">
@@ -78,7 +87,7 @@ AGENDA.TXT         51
 os&gt; </pre>
           <p>The ROM loads MiniOS from CompactFlash. The shell lists the files on the volume.</p>
         </section>
-        <section class="trace" id="trace-forth" data-lights="ram">
+        <section class="trace" id="trace-forth" data-lights="ram" data-start>
           <h3>FORTH</h3>
           <pre tabindex="0">os&gt; FORTH CAL.FTH 2026-12
 MiniOS Forth 1.1
@@ -103,7 +112,7 @@ cal&gt; </pre>
     <section class="work" id="progetti" aria-labelledby="projects-title">
       <div class="wrap">
         <header class="section-head"><h2 id="projects-title">Projects</h2><p>Code, engineering decisions and verifiable results.</p></header>
-        <article class="featured">
+        <article class="featured" id="z80-minios">
           <div>
             <p class="stack">Z80 ASSEMBLY / FORTH / FILESYSTEM</p>
             <h3>Z80 MiniOS</h3>
@@ -118,30 +127,105 @@ cal&gt; </pre>
           </a>
         </article>
 
-      <article class="project">
-        <p class="stack">PYTORCH / DEEP LEARNING / AUDIO</p>
-        <div><h3>Audio Autoencoder</h3><p class="question">How do you group audio clips with no labels?</p><p>A convolutional autoencoder learns a compact representation of mel spectrograms; clips are then grouped with k-means. The result is scored on clips held out of training and compared with two simpler methods: the autoencoder is better on average, but PCA wins two runs out of five.</p></div>
-        <div class="project-links"><a href="https://github.com/AresBortolussi/audio-autoencoder">Source code</a></div>
+      <article class="project" id="audio-autoencoder">
+        <div>
+          <p class="stack">PYTORCH / DEEP LEARNING / AUDIO</p>
+          <h3>Audio Autoencoder</h3>
+          <p class="question">How do you group audio clips with no labels?</p>
+          <p>A convolutional autoencoder learns a compact representation of mel spectrograms; clips are then grouped with k-means. The result is scored on clips held out of training and compared with two simpler methods: the autoencoder is better on average, but PCA wins two runs out of five.</p>
+          <div class="project-links"><a href="https://github.com/AresBortolussi/audio-autoencoder">Source code</a></div>
+        </div>
+        <figure class="proof chart">
+            <svg viewBox="0 0 440 176" role="img" aria-label="Accuracy in five runs. Autoencoder: mean 0.83. PCA: mean 0.72. Average spectrum: mean 0.67.">
+              <path class="grid" d="M162 14V146"/><text x="162" y="164" text-anchor="middle">0.4</text>
+              <path class="grid" d="M250 14V146"/><text x="250" y="164" text-anchor="middle">0.6</text>
+              <path class="grid" d="M338 14V146"/><text x="338" y="164" text-anchor="middle">0.8</text>
+              <path class="grid" d="M426 14V146"/><text x="426" y="164" text-anchor="middle">1.0</text>
+              <text class="name" x="0" y="42">Autoencoder</text>
+              <circle class="ae" cx="312" cy="38" r="5"/>
+              <circle class="ae" cx="347" cy="38" r="5"/>
+              <circle class="ae" cx="347" cy="38" r="5"/>
+              <circle class="ae" cx="378" cy="38" r="5"/>
+              <circle class="ae" cx="369" cy="38" r="5"/>
+              <path class="mean ae" d="M351 24V52"/>
+              <text class="name" x="0" y="84">PCA</text>
+              <circle class="pca" cx="329" cy="80" r="5"/>
+              <circle class="pca" cx="373" cy="80" r="5"/>
+              <circle class="pca" cx="298" cy="80" r="5"/>
+              <circle class="pca" cx="202" cy="80" r="5"/>
+              <circle class="pca" cx="320" cy="80" r="5"/>
+              <path class="mean pca" d="M303 66V94"/>
+              <text class="name" x="0" y="126">Avg. spectrum</text>
+              <circle class="avg" cx="285" cy="122" r="5"/>
+              <circle class="avg" cx="290" cy="122" r="5"/>
+              <circle class="avg" cx="272" cy="122" r="5"/>
+              <circle class="avg" cx="285" cy="122" r="5"/>
+              <circle class="avg" cx="272" cy="122" r="5"/>
+              <path class="mean avg" d="M281 108V136"/>
+            </svg>
+          <figcaption>Accuracy on unseen synthetic sounds, in five runs. The bar is the mean; chance is 0.33.</figcaption>
+        </figure>
       </article>
-      <article class="project">
-        <p class="stack">C / SECURITY / RED TEAM</p>
-        <div><h3>Opslog</h3><p class="question">How can you tell that an engagement log was changed?</p><p>An activity log in C for authorized penetration tests: each entry carries the SHA-256 hash of the previous one, so a change breaks the chain. A reference kept elsewhere also reveals entries cut from the end. No external dependencies.</p></div>
-        <div class="project-links"><a href="https://github.com/AresBortolussi/opslog">Source code</a></div>
+      <article class="project" id="opslog">
+        <div>
+          <p class="stack">C / SECURITY / RED TEAM</p>
+          <h3>Opslog</h3>
+          <p class="question">How can you tell that an engagement log was changed?</p>
+          <p>An activity log in C for authorized penetration tests: each entry carries the SHA-256 hash of the previous one, so a change breaks the chain. A reference kept elsewhere also reveals entries cut from the end. No external dependencies.</p>
+          <div class="project-links"><a href="https://github.com/AresBortolussi/opslog">Source code</a></div>
+        </div>
+        <figure class="proof shell">
+            <pre tabindex="0"><b>$ opslog verify</b>
+OK: chain intact, 3 entries after the header
+<b>$ sed -i 's/no data read/50 rows read/' engagement.oplog</b>
+<b>$ opslog verify</b>
+<em>BROKEN: entry 2 was modified (hash mismatch)</em></pre>
+          <figcaption>An entry changed after it was logged: the check finds it and says which one.</figcaption>
+        </figure>
       </article>
-      <article class="project">
-        <p class="stack">C17 / VHDL / FPGA</p>
-        <div><h3>Entropy Bridge</h3><p class="question">How do you verify a numerical contract between C and hardware?</p><p>A C reference FIR filter and a VHDL testbench compare results and check stalls, reset and saturation. Hardware entropy research is experimental.</p></div>
-        <div class="project-links"><a href="https://github.com/AresBortolussi/entropy-bridge">Source code</a><a href="../assets/examples/fir-check.txt">GHDL verification</a></div>
+      <article class="project" id="entropy-bridge">
+        <div>
+          <p class="stack">C17 / VHDL / FPGA</p>
+          <h3>Entropy Bridge</h3>
+          <p class="question">How do you know a circuit computes the same numbers as the program?</p>
+          <p>A filter written in C is the reference and the VHDL simulation must give the same values, through stalls, resets and saturation. There is no physical board yet.</p>
+          <div class="project-links"><a href="https://github.com/AresBortolussi/entropy-bridge">Source code</a><a href="../progetti/entropy-bridge.html" hreflang="it">How it works (in Italian)</a></div>
+        </div>
+        <figure class="proof chart">
+            <svg viewBox="0 0 440 192" role="img" aria-label="Filter input and output: an impulse of 8000 becomes four samples of 4000, then high values stop at 32767.">
+              <path class="grid" d="M14 18.0H426M14 96.0H426M14 174.0H426"/>
+              <path class="in" d="M14.0 96.0V96.0H35.7V96.0H57.4V77.0H79.1V96.0H100.7V96.0H122.4V96.0H144.1V96.0H165.8V18.0H187.5V18.0H209.2V18.0H230.8V18.0H252.5V174.0H274.2V174.0H295.9V174.0H317.6V174.0H339.3V96.0H360.9V96.0H382.6V96.0H404.3V96.0H426.0"/>
+              <path class="out" d="M14.0 96.0V96.0H35.7V96.0H57.4V86.5H79.1V86.5H100.7V86.5H122.4V86.5H144.1V96.0H165.8V57.0H187.5V18.0H209.2V18.0H230.8V18.0H252.5V18.0H274.2V96.0H295.9V174.0H317.6V174.0H339.3V174.0H360.9V174.0H382.6V135.0H404.3V96.0H426.0"/>
+              <text x="426" y="13" text-anchor="end">32 767</text><text x="426" y="188" text-anchor="end">−32 768</text>
+            </svg>
+          <figcaption>Filter input (thin line) and output. High values stop at the 16-bit limit instead of wrapping around.</figcaption>
+        </figure>
       </article>
-      <article class="project">
-        <p class="stack">PYTHON / SQL / CLI</p>
-        <div><h3>SQL Toolkit</h3><p class="question">How do you make a schema reviewable before executing it?</p><p>The CLI reads a schema, checks it and produces a diagram, a creation order, differences between versions and SQL for review. It never connects to a database.</p></div>
-        <div class="project-links"><a href="https://github.com/AresBortolussi/sql-toolkit-public">Source code</a><a href="../assets/examples/sqlite-verification.json">SQLite verification</a></div>
+      <article class="project" id="sql-toolkit">
+        <div>
+          <p class="stack">PYTHON / SQL / CLI</p>
+          <h3>SQL Toolkit</h3>
+          <p class="question">How do you find schema errors before running it?</p>
+          <p>It reads a schema, checks it and prepares a diagram, a creation order, differences between versions and SQL to review. It never changes a database.</p>
+          <div class="project-links"><a href="https://github.com/AresBortolussi/sql-toolkit-public">Source code</a><a href="../progetti/sql-toolkit.html" hreflang="it">How it works (in Italian)</a></div>
+        </div>
+        <figure class="proof diagram-proof">
+            <img src="../assets/examples/schema.svg" width="398" height="225" loading="lazy" decoding="async" alt="Diagram: loans refers to books and members.">
+          <figcaption>Diagram drawn from the SQL file, with its foreign keys already checked.</figcaption>
+        </figure>
       </article>
-      <article class="project">
-        <p class="stack">C17 / PYTHON / CLI</p>
-        <div><h3>Visit Ledger</h3><p class="question">How do you keep an engine stable when the input format changes?</p><p>A diary of meals out: rankings, spending and suggestions from Excel, CSV or JSON files. The engine is in C17, with ready-made packages for Windows, macOS, Linux and Docker.</p></div>
-        <div class="project-links"><a href="https://github.com/AresBortolussi/visit-ledger-public">Source code</a><a href="https://github.com/AresBortolussi/visit-ledger-public/releases/latest">Download</a><a href="../assets/examples/visits-stats.json">Example output</a></div>
+      <article class="project" id="visit-ledger">
+        <div>
+          <p class="stack">C17 / PYTHON / CLI</p>
+          <h3>Visit Ledger</h3>
+          <p class="question">Where is the food best, and what does it cost?</p>
+          <p>A diary of meals out: rankings, spending and suggestions from Excel, CSV or JSON files. The engine is in C17, with ready-made packages for Windows, macOS, Linux and Docker.</p>
+          <div class="project-links"><a href="https://github.com/AresBortolussi/visit-ledger-public">Source code</a><a href="https://github.com/AresBortolussi/visit-ledger-public/releases/latest">Download</a><a href="../progetti/visit-ledger.html" hreflang="it">How it works (in Italian)</a></div>
+        </div>
+        <figure class="proof table-proof">
+            <table><caption class="sr">Places ordered by median vote, invented data</caption><thead><tr><th scope="col">Place</th><th scope="col">Visits</th><th scope="col">Mean cost</th><th scope="col">Vote</th></tr></thead><tbody><tr><th scope="row">Bistrot Quarzo</th><td>2</td><td>€ 32.00</td><td>4.75</td></tr><tr><th scope="row">Forno Aurora</th><td>2</td><td>€ 13.00</td><td>4.25</td></tr><tr><th scope="row">Orto Blu</th><td>2</td><td>€ 23.00</td><td>4.25</td></tr></tbody></table>
+          <figcaption>Ranking by median vote, on invented data.</figcaption>
+        </figure>
       </article>
       </div>
     </section>
@@ -156,7 +240,14 @@ cal&gt; </pre>
         <p>I teach programming, Linux and AI at <strong>Boolean</strong>, <strong>Geeks Academy Europe</strong> and <strong>Edison School</strong>, and give private physics lessons.</p>
         <h3>Electronics and parallel computing</h3>
         <p>My background is in electronics and physics. I designed firmware and electronics for a CubeSat-inspired demonstrator and worked on embedded C, assembly, VHDL and parallel computing with MPI and OpenMP.</p>
-        <a href="https://www.linkedin.com/in/ares-bortolussi/">LinkedIn ↗</a>
+        <h3>Skills</h3>
+        <dl class="skills">
+          <div><dt>Architecture</dt><dd>Requirements, feasibility, integration of software, networks and hardware, team leadership</dd></div>
+          <div><dt>AI</dt><dd>Machine Learning, Deep Learning, PyTorch · <a href="#audio-autoencoder">Audio Autoencoder</a></dd></div>
+          <div><dt>Security</dt><dd>Red team, activity tracking · <a href="#opslog">Opslog</a></dd></div>
+          <div><dt>Low level</dt><dd>C, assembly, Forth, VHDL, KiCad · <a href="#z80-minios">Z80 MiniOS</a>, <a href="#entropy-bridge">Entropy Bridge</a></dd></div>
+          <div><dt>Systems</dt><dd>Linux, networks, Docker, Python, SQL · <a href="#sql-toolkit">SQL Toolkit</a>, <a href="#visit-ledger">Visit Ledger</a></dd></div>
+        </dl>
       </div>
     </section>
   </main>

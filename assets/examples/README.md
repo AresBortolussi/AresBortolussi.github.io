@@ -22,7 +22,7 @@ Dal checkout del portfolio, con i tre progetti affiancati nella cartella padre:
 python3 scripts/generate_examples.py --projects .. --ghdl /percorso/al/ghdl
 ```
 
-Servono i sorgenti dei tre progetti (attualmente privati), la CLI SQL Toolkit
+Servono i sorgenti dei tre progetti, la CLI SQL Toolkit
 installata in sql-toolkit/.venv, un compilatore C e GHDL. Il lettore Visit Ledger
 e la libreria FIR sono compilati in una directory temporanea. Gli input della
 dimostrazione sono definiti nello script; nessun dataset dell'utente viene letto.

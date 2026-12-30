@@ -4,7 +4,7 @@ const {instance}=require(process.env.VIZ_MODULE||'@viz-js/viz');
 (async()=>{
  const root=path.resolve(__dirname,'../assets/examples');
  const dot=fs.readFileSync(path.join(root,'schema.dot'),'utf8');
- const styled=dot.replace('rankdir=LR;', 'rankdir=LR; bgcolor="transparent"; pad="0.3"; nodesep="0.5";\n edge [color="#ff46bd",fontcolor="#b9aec9",fontname="monospace",fontsize=11];').replace('node [shape=box];','node [shape=box, style="rounded,filled", fillcolor="#1a112c", color="#28edff", fontcolor="#ece7f4", fontname="monospace", fontsize=13, margin="0.22,0.18"];');
+ const styled=dot.replace('rankdir=LR;', 'rankdir=LR; bgcolor="transparent"; pad="0.3"; nodesep="0.5";\n edge [color="#dcc8ff",fontcolor="#c9c1d9",fontname="monospace",fontsize=11];').replace('node [shape=box];','node [shape=box, style="rounded,filled", fillcolor="#1d192b", color="#a4f5ee", fontcolor="#fcf8ff", fontname="monospace", fontsize=13, margin="0.22,0.18"];');
  const viz=await instance();let svg=viz.renderString(styled,{format:'svg'});
  svg=svg.replace('<svg ', '<svg role="img" aria-labelledby="diagram-title" ').replace(/(<svg[^>]*>)/,'$1\n<title id="diagram-title">Schema biblioteca: loans fa riferimento a books e members</title>');
  fs.writeFileSync(path.join(root,'schema.svg'),svg);

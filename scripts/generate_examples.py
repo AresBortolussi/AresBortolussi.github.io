@@ -1,5 +1,5 @@
 """Generate public examples from synthetic inputs using the actual project code.
-Requires the three source checkouts (currently private), SQL Toolkit's installed
+Requires the three source checkouts, SQL Toolkit's installed
 CLI, a C compiler and GHDL. Never reads user datasets or contacts hardware.
 Run from the portfolio checkout; --projects points to the parent of the repos.
 """

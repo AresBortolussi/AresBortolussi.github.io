@@ -24,7 +24,6 @@ if (terminal) {
       const active = position === index;
       button.setAttribute('aria-selected', String(active));
       button.tabIndex = active ? 0 : -1;
-      panels[position].hidden = !active;
       panels[position].toggleAttribute('data-active', active);
     });
     units.forEach((unit) => {
@@ -50,6 +49,8 @@ if (terminal) {
   });
 
   const directPanel = panels.findIndex((panel) => `#${panel.id}` === location.hash);
-  select(directPanel < 0 ? 0 : directPanel);
+  const start = panels.findIndex((panel) => panel.hasAttribute('data-start'));
+  select(directPanel < 0 ? Math.max(start, 0) : directPanel);
   tabs.hidden = false;
+  terminal.classList.add('ready');
 }
