@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Audio Autoencoder · Ares Bortolussi</title>
+    <meta
+      name="description"
+      content="Una piccola rete neurale riassume ogni suono in pochi numeri, e quelli simili finiscono insieme. Volevo capire se ne valesse la pena rispetto a metodi più semplici."
+    />
+    <meta name="theme-color" content="#151320" />
+    <link rel="canonical" href="https://aresbortolussi.github.io/progetti/audio-autoencoder.html" />
+    <link rel="stylesheet" href="../assets/modern/site.css" />
+    <link rel="stylesheet" href="../assets/modern/case.css" />
+  </head>
+  <body class="case-page">
+    <a class="skip" href="#main">Vai al contenuto</a>
+    <header class="wrap masthead">
+      <a href="../index.html" class="wordmark" aria-label="AB. — Ares Bortolussi, pagina iniziale"
+        >AB<span>.</span></a
+      >
+      <nav aria-label="Principale"><a href="../index.html#progetti">← Tutti i progetti</a></nav>
+      <a class="contact" href="../index.html#contatti">Contatti</a>
+    </header>
+    <main id="main">
+      <section class="wrap case-hero">
+        <h1>Audio Autoencoder</h1>
+        <p class="role">Raggruppare suoni senza sapere che cosa sono.</p>
+        <p class="intro">Una piccola rete neurale riassume ogni suono in pochi numeri, e quelli simili finiscono insieme. Volevo capire se ne valesse la pena rispetto a metodi più semplici.</p>
+        <ul class="tags">
+          <li>PyTorch</li>
+          <li>Deep Learning</li>
+          <li>Audio</li>
+        </ul>
+        <div class="actions">
+          <a class="button primary" href="#esempio">Guarda l’esempio ↓</a
+          ><a class="source-link" href="https://github.com/AresBortolussi/audio-autoencoder"
+            >Codice sorgente ↗</a
+          >
+        </div>
+        <p class="case-status">Provato solo su suoni sintetici.</p>
+      </section>
+      <section class="wrap section showcase" id="esempio">
+        <div class="heading">
+          <div><h2>In media vince la rete, non sempre.</h2></div>
+          <span class="aside-note"
+            >Cinque prove su suoni che la rete non aveva mai sentito.</span
+          >
+        </div>
+        <figure class="proof chart">
+            <svg viewBox="0 0 440 176" role="img" aria-label="Accuratezza in cinque prove. Autoencoder: media 0,83. PCA: media 0,72. Spettro medio: media 0,67.">
+              <path class="grid" d="M162 14V146"/><text x="162" y="164" text-anchor="middle">0,4</text>
+              <path class="grid" d="M250 14V146"/><text x="250" y="164" text-anchor="middle">0,6</text>
+              <path class="grid" d="M338 14V146"/><text x="338" y="164" text-anchor="middle">0,8</text>
+              <path class="grid" d="M426 14V146"/><text x="426" y="164" text-anchor="middle">1,0</text>
+              <text class="name" x="0" y="42">Autoencoder</text>
+              <circle class="ae" cx="312" cy="38" r="5"/>
+              <circle class="ae" cx="347" cy="38" r="5"/>
+              <circle class="ae" cx="347" cy="38" r="5"/>
+              <circle class="ae" cx="378" cy="38" r="5"/>
+              <circle class="ae" cx="369" cy="38" r="5"/>
+              <path class="mean ae" d="M351 24V52"/>
+              <text class="name" x="0" y="84">PCA</text>
+              <circle class="pca" cx="329" cy="80" r="5"/>
+              <circle class="pca" cx="373" cy="80" r="5"/>
+              <circle class="pca" cx="298" cy="80" r="5"/>
+              <circle class="pca" cx="202" cy="80" r="5"/>
+              <circle class="pca" cx="320" cy="80" r="5"/>
+              <path class="mean pca" d="M303 66V94"/>
+              <text class="name" x="0" y="126">Spettro medio</text>
+              <circle class="avg" cx="285" cy="122" r="5"/>
+              <circle class="avg" cx="290" cy="122" r="5"/>
+              <circle class="avg" cx="272" cy="122" r="5"/>
+              <circle class="avg" cx="285" cy="122" r="5"/>
+              <circle class="avg" cx="272" cy="122" r="5"/>
+              <path class="mean avg" d="M281 108V136"/>
+            </svg>
+          <figcaption>Più a destra, meglio è. Ogni punto è una prova, la barra è la media. Tirando a caso si farebbe 0,33.</figcaption>
+        </figure>
+        <details class="output-details">
+          <summary>Tutti i numeri in tabella</summary>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Accuratezza per prova">
+          <table>
+            <caption>Quota di suoni messi nel gruppo giusto</caption>
+            <thead>
+              <tr><th scope="col">Prova</th><th scope="col">Autoencoder</th><th scope="col">PCA</th><th scope="col">Spettro medio</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">10</th><td>0,74</td><td>0,78</td><td>0,68</td></tr>
+              <tr><th scope="row">11</th><td>0,82</td><td>0,88</td><td>0,69</td></tr>
+              <tr><th scope="row">12</th><td>0,82</td><td>0,71</td><td>0,65</td></tr>
+              <tr><th scope="row">13</th><td>0,89</td><td>0,49</td><td>0,68</td></tr>
+              <tr><th scope="row">14</th><td>0,87</td><td>0,76</td><td>0,65</td></tr>
+              <tr><th scope="row">Media</th><td>0,83</td><td>0,72</td><td>0,67</td></tr>
+            </tbody>
+          </table>
+          </div>
+        </details>
+      </section>
+      <section class="wrap section profile" id="storia">
+        <div class="reading">
+          <h2>Com’è nato</h2>
+          <p>Agosto 2024, Berlino. Ero in viaggio da più di un mese e intanto davo un esame di Machine Learning e Deep Learning: la prima versione è nata lì.</p>
+          <p>Nel 2026 l’ho rifatto con l’aiuto dell’AI, anche nello scrivere il codice. Adesso i suoni se li genera da solo, così chiunque può ripetere la prova.</p>
+          <p>Come è andata con tutti gli altri lo racconto <a href="../index.html#storia">nella pagina iniziale</a>.</p>
+        </div>
+      </section>
+      <section class="wrap section profile">
+        <div class="reading">
+          <h2>Come l’ho impostato</h2>
+          <p>Ogni suono diventa uno spettrogramma, tagliato in pezzi di mezzo secondo. La rete deve ricostruirli passando da 16 numeri soltanto, quindi è costretta a tenere quello che conta. Alla fine un algoritmo classico, k-means, forma i gruppi guardando quei numeri.</p>
+        </div>
+      </section>
+      <section class="wrap section profile">
+        <div class="reading">
+          <h2>Che cosa ho imparato</h2>
+          <p>Contava più la preparazione dei dati che la rete. Finché non ho allineato l’altezza dei suoni, li divideva in acuti e gravi. E finché descrivevo un suono solo con la media dei suoi pezzi, non distingueva una sirena da una nota fissa. Senza queste due correzioni restava intorno a 0,4; tirando a caso si fa 0,33.</p>
+        </div>
+      </section>
+      <section class="wrap section profile">
+        <div class="reading">
+          <h2>Che cosa manca</h2>
+          <p>Provarlo su registrazioni vere. Questi sono suoni generati apposta, e non so dire come se la caverebbe fuori.</p>
+        </div>
+      </section>
+      <section class="wrap section profile">
+        <div class="reading">
+          <h2>Codice e contatti</h2>
+          <p>Il codice è <a href="https://github.com/AresBortolussi/audio-autoencoder">su GitHub</a>.</p>
+          <p>Se vuoi parlarne, <a class="text-link" href="mailto:ares.bortolussi@gmail.com">scrivimi</a>.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <span>© 2026 Ares Bortolussi</span><span>Progetti / Audio Autoencoder</span
+      ><a href="../index.html#progetti">← Torna ai progetti</a>
+    </footer>
+  </body>
+</html>

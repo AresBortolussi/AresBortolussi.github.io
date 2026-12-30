@@ -28,6 +28,9 @@
 .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; }
 .diagram { margin: 0; padding: 1rem; border: 1px solid var(--line); }
 .diagram img { margin-inline: auto; }
+.showcase > .diagram, .showcase > .proof { margin-top: 1.25rem; }
+.showcase > .proof { max-width: 48rem; }
+.demo-grid > .terminal { margin-top: 0; }
 .diagram figcaption { margin-top: .75rem; }
 .case-page .terminal { margin-top: 1rem; padding: 0; border: 1px solid var(--line); min-width: 0; }
 .case-page .terminal-bar { padding: .6rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); }

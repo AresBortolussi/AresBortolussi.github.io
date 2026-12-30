@@ -119,7 +119,7 @@ cal&gt; </pre>
             <p class="question">A Z80 computer, starting from nothing.</p>
             <p>I wrote everything it needs from power-on in assembly: the boot ROM, the operating system and its commands, an editor and a Forth. If the power goes while you save a file, you find the old version or the new one, never half of each.</p>
             <p class="state">For now it runs in the emulator, where I tried cutting the power at every write. The board is drawn, but I still have to build it.</p>
-            <div class="project-links"><a href="https://github.com/AresBortolussi/z80-minios">Source code</a><a href="https://github.com/AresBortolussi/z80-minios/blob/main/HARDWARE.md">Hardware design</a><a href="https://github.com/AresBortolussi/z80-microsuite">Calendar in Forth and assembly</a></div>
+            <div class="project-links"><a href="https://github.com/AresBortolussi/z80-minios">Source code</a><a href="../progetti/z80-minios.html" hreflang="it">How it works (in Italian)</a><a href="https://github.com/AresBortolussi/z80-minios/blob/main/HARDWARE.md">Hardware design</a><a href="https://github.com/AresBortolussi/z80-microsuite">Calendar in Forth and assembly</a></div>
           </div>
           <a class="schematic" href="https://github.com/AresBortolussi/z80-minios/blob/main/docs/Schema-elettrico-Z80-RevA.png">
             <img src="../assets/modern/z80-board.jpg" width="1200" height="797" loading="lazy" decoding="async" alt="Z80 Rev A board schematic">
@@ -133,7 +133,7 @@ cal&gt; </pre>
           <h3>Audio Autoencoder</h3>
           <p class="question">Grouping sounds without knowing what they are.</p>
           <p>A neural network learns to rebuild small pieces of sound and, to do that, sums them up in a few numbers. Those numbers put similar sounds together. I compared it with two much simpler methods: on average it does better, but PCA won two runs out of five.</p>
-          <div class="project-links"><a href="https://github.com/AresBortolussi/audio-autoencoder">Source code</a></div>
+          <div class="project-links"><a href="https://github.com/AresBortolussi/audio-autoencoder">Source code</a><a href="../progetti/audio-autoencoder.html" hreflang="it">How it works (in Italian)</a></div>
         </div>
         <figure class="proof chart">
             <svg viewBox="0 0 440 176" role="img" aria-label="Accuracy in five runs. Autoencoder: mean 0.83. PCA: mean 0.72. Average spectrum: mean 0.67.">
@@ -219,7 +219,7 @@ OK: chain intact, 3 entries after the header
           <p class="stack">C17 / PYTHON / CLI</p>
           <h3>Visit Ledger</h3>
           <p class="question">Where is the food best, and what does it cost?</p>
-          <p>It started as a joke over meals out. You note the place, the bill and a score, even in an Excel sheet, and it does the rankings and the sums. It runs on Windows, macOS and Linux.</p>
+          <p>You note the place, the bill and a score, even in an Excel sheet, and it does the rankings and the sums. It runs on Windows, macOS and Linux.</p>
           <div class="project-links"><a href="https://github.com/AresBortolussi/visit-ledger-public">Source code</a><a href="https://github.com/AresBortolussi/visit-ledger-public/releases/latest">Download</a><a href="../progetti/visit-ledger.html" hreflang="it">How it works (in Italian)</a></div>
         </div>
         <figure class="proof table-proof">
@@ -228,6 +228,23 @@ OK: chain intact, 3 entries after the header
         </figure>
       </article>
       </div>
+    </section>
+
+    <section class="story wrap" id="storia" aria-labelledby="story-title">
+      <div>
+        <h2 id="story-title">Where they come from</h2>
+          <p>Most of these projects are older than GitHub makes them look. They sat on my drives for years: every now and then I lost a few nights to one, it took a step forward and stopped again.</p>
+          <p>I didn’t publish them because I wanted to start from something clean. More than once I wiped everything from GitHub and began again. For a while they lived on a git server of mine, and some of them passed through GitLab.</p>
+          <p>Between work and study I never had the time to finish them. In 2026 I picked them up again with the help of AI: I use it to write code too, and it lets me look after all of them at once. That’s why the commits are recent and the stories aren’t.</p>
+      </div>
+      <ol class="timeline">
+          <li><span>2018</span><div><a href="../progetti/visit-ledger.html#storia" hreflang="it">Visit Ledger</a><p>Lunches at university, with friends doing research in INFN’s APE group.</p></div></li>
+          <li><span>2018</span><div><a href="../progetti/entropy-bridge.html#storia" hreflang="it">Entropy Bridge</a><p>Just talk at first; then Berlin, in 2024, and the Python Italia channel.</p></div></li>
+          <li><span>2019</span><div><a href="../progetti/z80-minios.html#storia" hreflang="it">Z80 MiniOS</a><p>Picked up again in the summer of 2023, on the road in Scotland.</p></div></li>
+          <li><span>2024</span><div><a href="../progetti/audio-autoencoder.html#storia" hreflang="it">Audio Autoencoder</a><p>August in Berlin, while taking an exam in machine learning and deep learning.</p></div></li>
+          <li><span>2026</span><div><a href="../progetti/sql-toolkit.html#storia" hreflang="it">SQL Toolkit</a><p>February, from needs I had met at work.</p></div></li>
+          <li><span>2026</span><div><a href="#opslog">Opslog</a><p>December: the latest arrival.</p></div></li>
+      </ol>
     </section>
 
     <section class="experience wrap" id="esperienza" aria-labelledby="experience-title">
