@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Una scelta progettuale in Entropy Bridge: Fissare i numeri prima di confrontare i tempi."
+      content="Se C e VHDL arrotondano in modo diverso, confrontarne la velocità non vuol dire niente."
     />
-    <title>Fissare i numeri prima di confrontare i tempi · Ares Bortolussi</title>
+    <title>Prima i numeri, poi i tempi · Ares Bortolussi</title>
     <meta name="theme-color" content="#151320" />
     <link rel="canonical" href="https://aresbortolussi.github.io/note/contratto-fir.html" />
     <link rel="stylesheet" href="../assets/modern/site.css" />
@@ -25,61 +25,33 @@
     <main id="main" class="wrap note">
       <article>
         <header class="note-heading">
-          <h1>Fissare i numeri prima di confrontare i tempi</h1>
+          <h1>Prima i numeri, poi i tempi</h1>
           <p class="case-status">
-            <time datetime="2026-10-29">29 ottobre 2026</time> · Ares Bortolussi
+            <time datetime="2026-10-29">29 ottobre 2026</time>, Ares Bortolussi
           </p>
         </header>
         <aside class="decision-takeaway" aria-label="La scelta in sintesi">
-          <h2>La precisione è parte della specifica.</h2>
-          <p>
-            Arrotondamento, saturazione e stato devono coincidere nel riferimento C e nel modulo VHDL
-            prima di confrontare i tempi.
-          </p>
-          <ol class="note-flow">
-            <li>Campione</li>
-            <li>FIR / Q1.15</li>
-            <li>Uscita verificata</li>
-          </ol>
+          <p>Se C e VHDL arrotondano in modo diverso, confrontarne la velocità non vuol dire niente.</p>
         </aside>
         <section class="note-section">
-          <h2>Una domanda prima della velocità</h2>
-          <p>
-            Prima di confrontare CPU e FPGA devo definire quale risultato devono produrre. Per il primo
-            acceleratore ho scelto un FIR di quattro tap con coefficienti Q1.15 pari a 0,5: un filtro
-            semplice che rende visibili arrotondamento, stato e saturazione.
-          </p>
+          <h2>Da dove ho cominciato</h2>
+          <p>Volevo sapere se una FPGA può battere la CPU. Prima però dovevo decidere che cosa devono calcolare tutte e due. Ho scelto un filtro FIR con quattro coefficienti, tutti uguali a 0,5: abbastanza semplice da rifare i conti a mano, abbastanza ricco da mettere in difficoltà arrotondamento e saturazione.</p>
         </section>
         <section class="note-section">
-          <h2>Il contratto numerico</h2>
-          <p>
-            Ogni ingresso e uscita è un intero signed a 16 bit. La storia parte da zero e prosegue tra i
-            batch. La somma viene arrotondata al valore più vicino, con i casi a metà lontano da zero;
-            l’uscita satura tra −32.768 e 32.767. Il guadagno è 2: questo boxcar è una base di verifica,
-            non la promessa di un filtro adatto a ogni segnale.
-          </p>
+          <h2>Le regole</h2>
+          <p>Ingresso e uscita sono interi con segno a 16 bit. Il filtro parte con la memoria a zero e la conserva da un blocco all’altro. La somma si arrotonda al valore più vicino e, quando è esattamente a metà, si allontana dallo zero. L’uscita non supera mai 32.767 e non scende sotto −32.768. È un filtro fatto per provare il metodo; per un segnale vero ne servirebbe un altro.</p>
         </section>
         <section class="note-section">
-          <h2>Una verifica osservabile</h2>
-          <p>
-            Nell’esempio, un impulso di 8.000 produce quattro uscite da 4.000. La sequenza successiva
-            raggiunge la saturazione. I campioni sono calcolati dalla libreria C e confrontati dalle
-            asserzioni del testbench VHDL eseguito in GHDL. Il cursore della pagina esplora quei
-            risultati già verificati. La suite più ampia controlla anche reset e pause del flusso.
-          </p>
+          <h2>Come lo controllo</h2>
+          <p>Un colpo isolato di 8.000 deve dare quattro uscite da 4.000. Subito dopo arrivano valori alti, che portano il filtro al limite. La libreria C calcola i risultati e la simulazione VHDL li confronta uno per uno. Il cursore nella pagina del progetto scorre proprio quei numeri. Nei test veri ci sono anche pause e reset.</p>
         </section>
         <section class="note-section">
-          <h2>Il benchmark viene dopo</h2>
-          <p>
-            La simulazione dimostra il comportamento verificato, non il tempo del dispositivo. Il
-            confronto futuro includerà preparazione dei dati, USB, elaborazione FPGA, ritorno e consumo
-            del risultato sul lato CPU. L’adattatore FrontPanel e l’integrazione XEM8305 sono ancora
-            aperti; nessun valore di accelerazione viene ricavato dai cicli del simulatore.
-          </p>
+          <h2>E la velocità?</h2>
+          <p>Quella viene dopo. La simulazione mi dice che i conti sono giusti, non quanto ci metterà la scheda. Quando la avrò misurerò tutto il percorso: preparare i dati, mandarli via USB, elaborarli, riportarli indietro. Fino ad allora non ho nessun numero da dare.</p>
         </section>
         <div class="actions">
           <a class="button primary" href="../progetti/entropy-bridge.html#esempio"
-            >Esplora l’esempio ↓</a
+            >Vai all’esempio →</a
           ><a class="button" href="../index.html#progetti">Tutti i progetti</a>
         </div>
       </article>

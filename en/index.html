@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ares Bortolussi, Solution Architect &amp; Technical Lead at GSNET Italia. Project analysis, architecture, hardware integration and red team work.">
+  <meta name="description" content="Ares Bortolussi, Solution Architect and Technical Lead at GSNET Italia. I assess projects, design architectures and work with the red team.">
   <meta name="theme-color" content="#151320">
   <meta property="og:title" content="Ares Bortolussi · Systems, networks &amp; security">
-  <meta property="og:description" content="Ares Bortolussi, Solution Architect &amp; Technical Lead at GSNET Italia. Project analysis, architecture, hardware integration and red team work.">
+  <meta property="og:description" content="Ares Bortolussi, Solution Architect and Technical Lead at GSNET Italia. I assess projects, design architectures and work with the red team.">
   <meta property="og:url" content="https://aresbortolussi.github.io/en/">
   <meta property="og:type" content="profile">
   <meta property="og:image" content="https://aresbortolussi.github.io/assets/modern/preview.png">
@@ -40,7 +40,7 @@
       <div class="intro">
         <h1 id="name">Ares <br>Bortolussi<span>.</span></h1>
         <p class="role">Systems, networks, security & AI</p>
-        <p>At GSNET Italia I analyse projects, design their architectures and lead development teams as Solution Architect and Technical Lead. I also work directly with hardware and am part of the red team. My areas include AI, Machine Learning and Deep Learning.</p>
+        <p>At GSNET Italia I assess projects, design their architecture and lead the teams that build them. I often work close to the hardware, I’m part of the red team, and I work on Machine Learning and Deep Learning.</p>
         <div class="hero-links">
           <a class="button" href="#progetti">Explore projects <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/AresBortolussi">GitHub</a>
@@ -49,7 +49,7 @@
       </div>
       <section class="bench" aria-labelledby="bench-title">
         <header class="bench-top">
-          <div><h2 id="bench-title">Z80 MiniOS</h2><p>Recorded emulator sessions</p></div>
+          <div><h2 id="bench-title">Z80 MiniOS</h2><p>Recorded from the emulator</p></div>
           <a href="https://github.com/AresBortolussi/z80-minios" class="bench-link">Source code <span aria-hidden="true">↗</span></a>
         </header>
         <div class="board" aria-hidden="true">
@@ -65,14 +65,14 @@
           <pre tabindex="0">Z80 ROM / RAM OK
 B disk | E echo | L load | G go | M modem | ? help
 &gt; </pre>
-          <p>The ROM monitor checks 32 KiB of SRAM and opens the serial console.</p>
+          <p>Just switched on: it checks the memory and waits for a command.</p>
         </section>
         <section class="trace" id="trace-ram" data-lights="ram">
           <h3>RAM</h3>
           <pre tabindex="0">HELLO FROM RAM
 B disk | E echo | L load | G go | M modem | ? help
 &gt; </pre>
-          <p>The monitor receives a binary over serial, verifies its CRC and runs it from RAM.</p>
+          <p>A program that came in over the serial port, checked and started.</p>
         </section>
         <section class="trace" id="trace-cf" data-lights="cf">
           <h3>CF</h3>
@@ -85,7 +85,7 @@ CAL.FTH          7227
 AGENDA.TXT         51
 4 files, 989 KiB in the largest free area
 os&gt; </pre>
-          <p>The ROM loads MiniOS from CompactFlash. The shell lists the files on the volume.</p>
+          <p>The operating system, loaded from CompactFlash.</p>
         </section>
         <section class="trace" id="trace-forth" data-lights="ram" data-start>
           <h3>FORTH</h3>
@@ -103,7 +103,7 @@ December 2026
 1) 05 09:30 Dentist
 2) 24 20:00 Dinner
 cal&gt; </pre>
-          <p>The Forth interpreter compiles the calendar from source and reads the appointments from disk.</p>
+          <p>The calendar is compiled on the spot, then reads the appointments from disk.</p>
         </section>
         </div>
       </section>
@@ -111,14 +111,14 @@ cal&gt; </pre>
 
     <section class="work" id="progetti" aria-labelledby="projects-title">
       <div class="wrap">
-        <header class="section-head"><h2 id="projects-title">Projects</h2><p>Code, engineering decisions and verifiable results.</p></header>
+        <header class="section-head"><h2 id="projects-title">Projects</h2><p>Things I’ve built, with the code to read.</p></header>
         <article class="featured" id="z80-minios">
           <div>
             <p class="stack">Z80 ASSEMBLY / FORTH / FILESYSTEM</p>
             <h3>Z80 MiniOS</h3>
-            <p class="question">From reset to an operating system that saves files.</p>
-            <p>Boot ROM and operating system in assembly for a 5 V Z80 computer: a shell, an editor, a Forth interpreter and a filesystem that keeps either the old or the new version of a file if power fails while saving.</p>
-            <p class="state">Tested in emulation, including simulated power failures · Physical testing to be completed</p>
+            <p class="question">A Z80 computer, starting from nothing.</p>
+            <p>I wrote everything it needs from power-on in assembly: the boot ROM, the operating system and its commands, an editor and a Forth. If the power goes while you save a file, you find the old version or the new one, never half of each.</p>
+            <p class="state">For now it runs in the emulator, where I tried cutting the power at every write. The board is drawn, but I still have to build it.</p>
             <div class="project-links"><a href="https://github.com/AresBortolussi/z80-minios">Source code</a><a href="https://github.com/AresBortolussi/z80-minios/blob/main/HARDWARE.md">Hardware design</a><a href="https://github.com/AresBortolussi/z80-microsuite">Calendar in Forth and assembly</a></div>
           </div>
           <a class="schematic" href="https://github.com/AresBortolussi/z80-minios/blob/main/docs/Schema-elettrico-Z80-RevA.png">
@@ -131,8 +131,8 @@ cal&gt; </pre>
         <div>
           <p class="stack">PYTORCH / DEEP LEARNING / AUDIO</p>
           <h3>Audio Autoencoder</h3>
-          <p class="question">How do you group audio clips with no labels?</p>
-          <p>A convolutional autoencoder learns a compact representation of mel spectrograms; clips are then grouped with k-means. The result is scored on clips held out of training and compared with two simpler methods: the autoencoder is better on average, but PCA wins two runs out of five.</p>
+          <p class="question">Grouping sounds without knowing what they are.</p>
+          <p>A neural network learns to rebuild small pieces of sound and, to do that, sums them up in a few numbers. Those numbers put similar sounds together. I compared it with two much simpler methods: on average it does better, but PCA won two runs out of five.</p>
           <div class="project-links"><a href="https://github.com/AresBortolussi/audio-autoencoder">Source code</a></div>
         </div>
         <figure class="proof chart">
@@ -163,15 +163,15 @@ cal&gt; </pre>
               <circle class="avg" cx="272" cy="122" r="5"/>
               <path class="mean avg" d="M281 108V136"/>
             </svg>
-          <figcaption>Accuracy on unseen synthetic sounds, in five runs. The bar is the mean; chance is 0.33.</figcaption>
+          <figcaption>Further right is better. Each dot is a run, the bar is the mean. Guessing would score 0.33.</figcaption>
         </figure>
       </article>
       <article class="project" id="opslog">
         <div>
           <p class="stack">C / SECURITY / RED TEAM</p>
           <h3>Opslog</h3>
-          <p class="question">How can you tell that an engagement log was changed?</p>
-          <p>An activity log in C for authorized penetration tests: each entry carries the SHA-256 hash of the previous one, so a change breaks the chain. A reference kept elsewhere also reveals entries cut from the end. No external dependencies.</p>
+          <p class="question">A log that notices when you touch it.</p>
+          <p>During a penetration test you have to write down what you did, when, and on which machine. Opslog keeps it in a text file and ties each line to the one before with a hash, so a changed line shows. To notice lines cut from the end too, keep the last hash somewhere else.</p>
           <div class="project-links"><a href="https://github.com/AresBortolussi/opslog">Source code</a></div>
         </div>
         <figure class="proof shell">
@@ -180,15 +180,15 @@ OK: chain intact, 3 entries after the header
 <b>$ sed -i 's/no data read/50 rows read/' engagement.oplog</b>
 <b>$ opslog verify</b>
 <em>BROKEN: entry 2 was modified (hash mismatch)</em></pre>
-          <figcaption>An entry changed after it was logged: the check finds it and says which one.</figcaption>
+          <figcaption>I changed one line by hand and the check found it.</figcaption>
         </figure>
       </article>
       <article class="project" id="entropy-bridge">
         <div>
           <p class="stack">C17 / VHDL / FPGA</p>
           <h3>Entropy Bridge</h3>
-          <p class="question">How do you know a circuit computes the same numbers as the program?</p>
-          <p>A filter written in C is the reference and the VHDL simulation must give the same values, through stalls, resets and saturation. There is no physical board yet.</p>
+          <p class="question">Does the circuit do the same sums as the program?</p>
+          <p>The filter exists twice, in C and in VHDL. I run them side by side and every number has to match, even when the stream stops, restarts or hits the maximum. It’s all simulation for now: I don’t have the FPGA board yet.</p>
           <div class="project-links"><a href="https://github.com/AresBortolussi/entropy-bridge">Source code</a><a href="../progetti/entropy-bridge.html" hreflang="it">How it works (in Italian)</a></div>
         </div>
         <figure class="proof chart">
@@ -198,20 +198,20 @@ OK: chain intact, 3 entries after the header
               <path class="out" d="M14.0 96.0V96.0H35.7V96.0H57.4V86.5H79.1V86.5H100.7V86.5H122.4V86.5H144.1V96.0H165.8V57.0H187.5V18.0H209.2V18.0H230.8V18.0H252.5V18.0H274.2V96.0H295.9V174.0H317.6V174.0H339.3V174.0H360.9V174.0H382.6V135.0H404.3V96.0H426.0"/>
               <text x="426" y="13" text-anchor="end">32 767</text><text x="426" y="188" text-anchor="end">−32 768</text>
             </svg>
-          <figcaption>Filter input (thin line) and output. High values stop at the 16-bit limit instead of wrapping around.</figcaption>
+          <figcaption>The thin line goes in, the thick one comes out. At the top it stops at the 16-bit maximum.</figcaption>
         </figure>
       </article>
       <article class="project" id="sql-toolkit">
         <div>
           <p class="stack">PYTHON / SQL / CLI</p>
           <h3>SQL Toolkit</h3>
-          <p class="question">How do you find schema errors before running it?</p>
-          <p>It reads a schema, checks it and prepares a diagram, a creation order, differences between versions and SQL to review. It never changes a database.</p>
+          <p class="question">Finding the mistakes before the database does.</p>
+          <p>Give it a schema and it tells you whether the foreign keys add up, in what order to create the tables, and what changed from another version. It writes the SQL script too, but it won’t run it: that part is up to you.</p>
           <div class="project-links"><a href="https://github.com/AresBortolussi/sql-toolkit-public">Source code</a><a href="../progetti/sql-toolkit.html" hreflang="it">How it works (in Italian)</a></div>
         </div>
         <figure class="proof diagram-proof">
             <img src="../assets/examples/schema.svg" width="398" height="225" loading="lazy" decoding="async" alt="Diagram: loans refers to books and members.">
-          <figcaption>Diagram drawn from the SQL file, with its foreign keys already checked.</figcaption>
+          <figcaption>The tables and how they connect, drawn from the SQL file.</figcaption>
         </figure>
       </article>
       <article class="project" id="visit-ledger">
@@ -219,12 +219,12 @@ OK: chain intact, 3 entries after the header
           <p class="stack">C17 / PYTHON / CLI</p>
           <h3>Visit Ledger</h3>
           <p class="question">Where is the food best, and what does it cost?</p>
-          <p>A diary of meals out: rankings, spending and suggestions from Excel, CSV or JSON files. The engine is in C17, with ready-made packages for Windows, macOS, Linux and Docker.</p>
+          <p>It started as a joke over meals out. You note the place, the bill and a score, even in an Excel sheet, and it does the rankings and the sums. It runs on Windows, macOS and Linux.</p>
           <div class="project-links"><a href="https://github.com/AresBortolussi/visit-ledger-public">Source code</a><a href="https://github.com/AresBortolussi/visit-ledger-public/releases/latest">Download</a><a href="../progetti/visit-ledger.html" hreflang="it">How it works (in Italian)</a></div>
         </div>
         <figure class="proof table-proof">
             <table><caption class="sr">Places ordered by median vote, invented data</caption><thead><tr><th scope="col">Place</th><th scope="col">Visits</th><th scope="col">Mean cost</th><th scope="col">Vote</th></tr></thead><tbody><tr><th scope="row">Bistrot Quarzo</th><td>2</td><td>€ 32.00</td><td>4.75</td></tr><tr><th scope="row">Forno Aurora</th><td>2</td><td>€ 13.00</td><td>4.25</td></tr><tr><th scope="row">Orto Blu</th><td>2</td><td>€ 23.00</td><td>4.25</td></tr></tbody></table>
-          <figcaption>Ranking by median vote, on invented data.</figcaption>
+          <figcaption>Made-up places and bills, to show what it looks like.</figcaption>
         </figure>
       </article>
       </div>
@@ -235,18 +235,18 @@ OK: chain intact, 3 entries after the header
       <div>
         <h2 id="experience-title">Experience</h2>
         <h3>Solution Architect &amp; Technical Lead · GSNET Italia</h3>
-        <p>I work across requirements and integration. I assess software, network and hardware constraints, turn architecture decisions into work for development teams and take part in the red team’s offensive security work.</p>
+        <p>I follow projects from the first request until they work. I look at what can be done and within which software, network and hardware limits, then turn the choices into work for the developers. In the red team I take part in offensive security work.</p>
         <h3>Teaching</h3>
-        <p>I teach programming, Linux and AI at <strong>Boolean</strong>, <strong>Geeks Academy Europe</strong> and <strong>Edison School</strong>, and give private physics lessons.</p>
+        <p>I teach programming, Linux and AI at <strong>Boolean</strong>, <strong>Geeks Academy Europe</strong> and <strong>Edison School</strong>. I also give private physics lessons.</p>
         <h3>Electronics and parallel computing</h3>
-        <p>My background is in electronics and physics. I designed firmware and electronics for a CubeSat-inspired demonstrator and worked on embedded C, assembly, VHDL and parallel computing with MPI and OpenMP.</p>
+        <p>I come from electronics and physics studies. I designed firmware and electronics for a CubeSat-inspired demonstrator and worked with embedded C, assembly and VHDL. For parallel computing I used MPI and OpenMP.</p>
         <h3>Skills</h3>
         <dl class="skills">
-          <div><dt>Architecture</dt><dd>Requirements, feasibility, integration of software, networks and hardware, team leadership</dd></div>
-          <div><dt>AI</dt><dd>Machine Learning, Deep Learning, PyTorch · <a href="#audio-autoencoder">Audio Autoencoder</a></dd></div>
-          <div><dt>Security</dt><dd>Red team, activity tracking · <a href="#opslog">Opslog</a></dd></div>
-          <div><dt>Low level</dt><dd>C, assembly, Forth, VHDL, KiCad · <a href="#z80-minios">Z80 MiniOS</a>, <a href="#entropy-bridge">Entropy Bridge</a></dd></div>
-          <div><dt>Systems</dt><dd>Linux, networks, Docker, Python, SQL · <a href="#sql-toolkit">SQL Toolkit</a>, <a href="#visit-ledger">Visit Ledger</a></dd></div>
+          <div><dt>Architecture</dt><dd>Feasibility studies, software and hardware architecture, leading teams</dd></div>
+          <div><dt>AI</dt><dd>Machine Learning, Deep Learning, PyTorch. See <a href="#audio-autoencoder">Audio Autoencoder</a>.</dd></div>
+          <div><dt>Security</dt><dd>Red team, authorized penetration tests. See <a href="#opslog">Opslog</a>.</dd></div>
+          <div><dt>Low level</dt><dd>C, assembly, Forth, VHDL, KiCad. See <a href="#z80-minios">Z80 MiniOS</a>, <a href="#entropy-bridge">Entropy Bridge</a>.</dd></div>
+          <div><dt>Systems</dt><dd>Linux, networks, Docker, Python, SQL. See <a href="#sql-toolkit">SQL Toolkit</a>, <a href="#visit-ledger">Visit Ledger</a>.</dd></div>
         </dl>
       </div>
     </section>
